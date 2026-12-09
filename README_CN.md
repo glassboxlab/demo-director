@@ -8,6 +8,9 @@
 > **告别每次改完 UI 都要手动重录十遍！**
 > 配合 Claude Code / Codex / Cursor 使用内置的 `SKILL.md`，直接把本地开发中的网页录成高质感产品演示。
 
+
+<p align="center"><img src="assets/demo.gif" alt="用 demo-director 录制：丝滑光标、点击自动放大、字幕（录的是 context-xray 看板）" width="768"><br><sub>由 demo-director 根据 <a href="examples/context-xray.demo.json"><code>examples/context-xray.demo.json</code></a> 自动录制</sub></p>
+
 ---
 
 ## 2 分钟快速上手

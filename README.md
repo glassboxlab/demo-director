@@ -9,6 +9,9 @@
 > **Smooth vector cursor · Click ripples · Auto-zoom on clicks · Spotlight callouts · Glassmorphic captions · Palette-optimized README GIF + 9:16 social video**
 > Stop re-recording your screen 12 times whenever your UI changes. Let your coding agent (Claude Code / Codex / Cursor) script and regenerate crisp product demos automatically.
 
+
+<p align="center"><img src="assets/demo.gif" alt="Recorded with demo-director: smooth cursor, auto-zoom on click and captions over the context-xray dashboard" width="768"><br><sub>Recorded with demo-director from <a href="examples/context-xray.demo.json"><code>examples/context-xray.demo.json</code></a></sub></p>
+
 ---
 
 ## Quick Start (2 minutes)
@@ -29,6 +32,8 @@ node ./bin/demo-director.mjs record demo.json --preset landscape
 node ./bin/demo-director.mjs record demo.json --preset vertical
 ```
 
+*The README GIF is kept under 8 MB (GitHub stops showing larger images): demo-director steps the width and frame rate down until it fits. `colorScheme` (`dark` / `light`) sets the page's preferred theme.*
+
 *(Install `ffmpeg` via `brew install ffmpeg` for automatic MP4 + palette-optimized GIF export; otherwise `.webm` is saved directly.)*
 
 ## Declarative Script Format
@@ -37,7 +42,8 @@ node ./bin/demo-director.mjs record demo.json --preset vertical
 {
   "name": "context-xray-demo",
   "preset": "landscape",
-  "fps": 15,
+  "fps": 12,
+  "colorScheme": "dark",
   "steps": [
     { "action": "goto", "url": "http://127.0.0.1:4319", "delay": 900 },
     { "action": "caption", "text": "1. Spot 42% wasted MCP tokens instantly", "ms": 1300 },

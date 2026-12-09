@@ -42,6 +42,7 @@ export async function recordDemo(scriptPath, options = {}) {
   const context = await browser.newContext({
     viewport: { width, height },
     deviceScaleFactor: 2,
+    ...(script.colorScheme ? { colorScheme: script.colorScheme } : {}),
     recordVideo: { dir: outDir, size: { width, height } },
   });
 

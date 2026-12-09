@@ -46,7 +46,28 @@ export function hasFfmpeg() {
   }
 }
 
-export function exportMedia(webmPath, outDir, baseName, { gifWidth = 960, fps = 15 } = {}) {
+// GitHub stops rendering README images above ~10 MB; stay under this, stepping down size and frame rate.
+export const GIF_BUDGET_BYTES = 8 * 1024 * 1024;
+export const GIF_LADDER = [
+  { scale: 1, fps: 12 },
+  { scale: 0.8, fps: 10 },
+  { scale: 0.65, fps: 10 },
+  { scale: 0.5, fps: 8 },
+];
+
+/** Two-pass palette GIF; only the changed rectangle of each frame is stored. */
+function encodeGif(src, gifPath, palettePath, width, fps) {
+  const filter = `fps=${fps},scale=${width}:-2:flags=lanczos`;
+  execFileSync('ffmpeg', ['-y', '-i', src, '-vf', `${filter},palettegen=stats_mode=diff:max_colors=192`, palettePath], { stdio: 'ignore' });
+  execFileSync(
+    'ffmpeg',
+    ['-y', '-i', src, '-i', palettePath, '-lavfi', `${filter} [x]; [x][1:v] paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle`, gifPath],
+    { stdio: 'ignore' }
+  );
+  return fs.statSync(gifPath).size;
+}
+
+export function exportMedia(webmPath, outDir, baseName, { gifWidth = 960, fps = 12, budget = GIF_BUDGET_BYTES } = {}) {
   const mp4Path = path.join(outDir, `${baseName}.mp4`);
   const gifPath = path.join(outDir, `${baseName}.gif`);
   const palettePath = path.join(outDir, `.${baseName}-palette.png`);
@@ -82,16 +103,15 @@ export function exportMedia(webmPath, outDir, baseName, { gifWidth = 960, fps = 
     { stdio: 'ignore' }
   );
 
-  // 2. Two-pass palette-optimized README GIF (crisp colors, compact file size)
-  const filter = `fps=${fps},scale=${gifWidth}:-1:flags=lanczos`;
-  execFileSync('ffmpeg', ['-y', '-i', webmPath, '-vf', `${filter},palettegen=stats_mode=diff`, palettePath], {
-    stdio: 'ignore',
-  });
-  execFileSync(
-    'ffmpeg',
-    ['-y', '-i', webmPath, '-i', palettePath, '-lavfi', `${filter} [x]; [x][1:v] paletteuse=dither=bayer:bayer_scale=3`, gifPath],
-    { stdio: 'ignore' }
-  );
+  // 2. Palette-optimized README GIF, stepped down until it fits the size budget
+  let size = 0, used = null;
+  for (const step of GIF_LADDER) {
+    const width = Math.round((gifWidth * step.scale) / 2) * 2;
+    const f = Math.min(step.fps, fps);
+    size = encodeGif(mp4Path, gifPath, palettePath, width, f);
+    used = { width, fps: f };
+    if (size <= budget) break;
+  }
 
   try {
     fs.unlinkSync(palettePath);
@@ -99,5 +119,6 @@ export function exportMedia(webmPath, outDir, baseName, { gifWidth = 960, fps = 
     // ignore
   }
 
-  return { webmPath, mp4Path, gifPath, warning: null };
+  const warning = size > budget ? `GIF is ${(size / 1048576).toFixed(1)} MB, above the ${(budget / 1048576).toFixed(0)} MB README budget; shorten the script.` : null;
+  return { webmPath, mp4Path, gifPath, gifBytes: size, gif: used, warning };
 }

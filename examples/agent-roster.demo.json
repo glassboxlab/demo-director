@@ -1,0 +1,51 @@
+{
+  "name": "agent-roster-demo",
+  "preset": "landscape",
+  "fps": 12,
+  "steps": [
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:4320",
+      "delay": 1200
+    },
+    {
+      "action": "caption",
+      "text": "8 agent terminals open. Which one needs you?",
+      "ms": 1600
+    },
+    {
+      "action": "spotlight",
+      "selector": ".c.approval",
+      "ms": 1500
+    },
+    {
+      "action": "clearSpotlight"
+    },
+    {
+      "action": "caption",
+      "text": "⛔ waiting for approval · 🟡 your turn · 🟢 working · 💤 parked",
+      "ms": 1600
+    },
+    {
+      "action": "caption",
+      "text": "Click a card to jump straight to that terminal tab",
+      "ms": 700
+    },
+    {
+      "action": "click",
+      "selector": ".c.your-turn",
+      "zoom": 1.3,
+      "ms": 1600
+    },
+    {
+      "action": "resetZoom",
+      "ms": 600
+    },
+    {
+      "action": "caption",
+      "text": "npx agent-roster · zero setup · Claude Code, Codex, Antigravity",
+      "ms": 1700
+    }
+  ],
+  "colorScheme": "dark"
+}
