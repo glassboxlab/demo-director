@@ -56,6 +56,7 @@ export async function recordDemo(scriptPath, options = {}) {
     }
   };
 
+  let finished = false;
   try {
     for (const step of script.steps) {
       switch (step.action) {
@@ -151,9 +152,18 @@ export async function recordDemo(scriptPath, options = {}) {
         }
       }
     }
+    finished = true;
   } finally {
     await context.close();
     await browser.close();
+    // A failed step leaves a half-recorded page@<hash>.webm behind; remove it.
+    if (!finished) {
+      try {
+        fs.unlinkSync(await video.path());
+      } catch {
+        // ignore
+      }
+    }
   }
 
   const rawWebm = await video.path();

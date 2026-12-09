@@ -33,6 +33,12 @@ export function validateScript(script) {
     if (!step || !allowed.has(step.action)) {
       throw new Error(`Invalid action at steps[${i}]: "${step?.action}". Allowed: ${[...allowed].join(', ')}`);
     }
+    if (['move', 'click', 'type', 'zoom', 'spotlight'].includes(step.action) && typeof step.selector !== 'string') {
+      throw new Error(`steps[${i}] (${step.action}) needs a "selector".`);
+    }
+    if (step.action === 'goto' && typeof step.url !== 'string') {
+      throw new Error(`steps[${i}] (goto) needs a "url".`);
+    }
   }
   return true;
 }

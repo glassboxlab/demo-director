@@ -6,6 +6,13 @@
   "bin": {
     "demo-director": "./bin/demo-director.mjs"
   },
+  "files": [
+    "bin/",
+    "src/",
+    "examples/",
+    "SKILL.md",
+    "README_CN.md"
+  ],
   "scripts": {
     "test": "node --test test/*.test.mjs"
   },

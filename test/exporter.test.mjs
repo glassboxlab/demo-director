@@ -28,3 +28,17 @@ test('PRESETS includes landscape and vertical formats', () => {
   assert.equal(PRESETS.landscape.width, 1280);
   assert.equal(PRESETS.vertical.height, 1280);
 });
+
+test('validateScript rejects steps missing their selector or url', () => {
+  assert.throws(() => validateScript({ steps: [{ action: 'click' }] }), /needs a "selector"/);
+  assert.throws(() => validateScript({ steps: [{ action: 'spotlight', ms: 900 }] }), /needs a "selector"/);
+  assert.throws(() => validateScript({ steps: [{ action: 'goto' }] }), /needs a "url"/);
+});
+
+test('bundled example scripts are valid', async () => {
+  const fs = await import('node:fs');
+  const dir = new URL('../examples/', import.meta.url);
+  for (const f of fs.readdirSync(dir).filter((n) => n.endsWith('.json'))) {
+    assert.equal(validateScript(JSON.parse(fs.readFileSync(new URL(f, dir), 'utf8'))), true, f);
+  }
+});

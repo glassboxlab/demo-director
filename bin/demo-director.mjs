@@ -30,6 +30,10 @@ ${Object.entries(PRESETS)
 
 if (cmd === 'init') {
   const target = path.resolve(args[1] || 'demo.json');
+  if (fs.existsSync(target)) {
+    console.error(`Error: ${target} already exists; pass another file name.`);
+    process.exit(1);
+  }
   const starter = {
     name: 'product-demo',
     preset: 'landscape',
