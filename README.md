@@ -17,7 +17,7 @@
 ## Quick Start (2 minutes)
 
 ```bash
-git clone https://github.com/glassbox-lab/demo-director.git
+git clone https://github.com/glassboxlab/demo-director.git
 cd demo-director
 npm install
 npx playwright install chromium
