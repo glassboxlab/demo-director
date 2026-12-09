@@ -43,7 +43,7 @@
     },
     {
       "action": "caption",
-      "text": "npx agent-roster · zero setup · Claude Code, Codex, Antigravity",
+      "text": "npx @glassboxlab/agent-roster · zero setup · Claude Code, Codex, Antigravity",
       "ms": 1700
     }
   ],

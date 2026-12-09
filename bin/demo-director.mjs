@@ -12,8 +12,8 @@ if (!cmd || cmd === '--help' || cmd === '-h') {
 demo-director — Open-source Screen Studio for AI agents & GitHub READMEs
 
 Usage:
-  npx demo-director init [demo.json]                 Create a starter demo script
-  npx demo-director record <demo.json> [options]     Record & export MP4 + README GIF
+  npx @glassboxlab/demo-director init [demo.json]     Create a starter demo script
+  npx @glassboxlab/demo-director record <demo.json> [options]  Record & export MP4 + README GIF
 
 Options:
   --preset landscape|vertical|square   Video aspect ratio (default: landscape 16:9)

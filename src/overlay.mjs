@@ -8,9 +8,9 @@ export const STUDIO_OVERLAY_SCRIPT = `
 
   const style = document.createElement('style');
   style.textContent = \`
-    html {
+    /* Zoom scales <body>; the overlay lives on <html> outside it, so fixed captions and the cursor stay on screen. */
+    body {
       transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
-      transform-origin: 50% 50%;
     }
     #dd-cursor {
       position: fixed;
@@ -92,7 +92,7 @@ export const STUDIO_OVERLAY_SCRIPT = `
 
   const frame = document.createElement('div');
   frame.id = 'dd-frame';
-  document.body.appendChild(frame);
+  document.documentElement.appendChild(frame);
 
   const cursor = document.createElement('div');
   cursor.id = 'dd-cursor';
@@ -101,15 +101,15 @@ export const STUDIO_OVERLAY_SCRIPT = `
       <path d="M4 3L22 13.5L13.5 15.8L9.5 24L4 3Z" fill="#ffffff" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
     </svg>
   \`;
-  document.body.appendChild(cursor);
+  document.documentElement.appendChild(cursor);
 
   const caption = document.createElement('div');
   caption.id = 'dd-caption';
-  document.body.appendChild(caption);
+  document.documentElement.appendChild(caption);
 
   const spotlight = document.createElement('div');
   spotlight.id = 'dd-spotlight';
-  document.body.appendChild(spotlight);
+  document.documentElement.appendChild(spotlight);
 
   window.__demoDirector = {
     moveTo(x, y) {
@@ -120,7 +120,7 @@ export const STUDIO_OVERLAY_SCRIPT = `
       r.className = 'dd-ripple';
       r.style.left = x + 'px';
       r.style.top = y + 'px';
-      document.body.appendChild(r);
+      document.documentElement.appendChild(r);
       setTimeout(() => r.remove(), 560);
     },
     setCaption(text) {
@@ -132,14 +132,19 @@ export const STUDIO_OVERLAY_SCRIPT = `
       caption.classList.add('visible');
     },
     zoomTo(x, y, scale = 1.35) {
+      const body = document.body;
+      clearTimeout(this._unzoom);
       if (scale <= 1.01) {
-        document.documentElement.style.transform = 'scale(1)';
+        body.style.transform = 'scale(1)';
+        // drop the transform once the zoom-out has played, so the page's own fixed elements behave normally again
+        this._unzoom = setTimeout(() => { body.style.transform = ''; }, 700);
         return;
       }
-      const px = Math.max(10, Math.min(90, (x / window.innerWidth) * 100));
-      const py = Math.max(10, Math.min(90, (y / window.innerHeight) * 100));
-      document.documentElement.style.transformOrigin = \`\${px.toFixed(1)}% \${py.toFixed(1)}%\`;
-      document.documentElement.style.transform = \`scale(\${scale})\`;
+      // zoom around the clicked point (page coordinates), keeping it at least 10% in from the screen edges
+      const cx = Math.max(window.innerWidth * 0.1, Math.min(window.innerWidth * 0.9, x)) + window.scrollX - body.offsetLeft;
+      const cy = Math.max(window.innerHeight * 0.1, Math.min(window.innerHeight * 0.9, y)) + window.scrollY - body.offsetTop;
+      body.style.transformOrigin = \`\${Math.round(cx)}px \${Math.round(cy)}px\`;
+      body.style.transform = \`scale(\${scale})\`;
     },
     spotlightRect(rect) {
       if (!rect) {

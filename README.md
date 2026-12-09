@@ -32,6 +32,8 @@ node ./bin/demo-director.mjs record demo.json --preset landscape
 node ./bin/demo-director.mjs record demo.json --preset vertical
 ```
 
+Without cloning: `npx @glassboxlab/demo-director init demo.json`, then `npx @glassboxlab/demo-director record demo.json` (run `npx playwright install chromium` once first).
+
 *The README GIF is kept under 8 MB (GitHub stops showing larger images): demo-director steps the width and frame rate down until it fits. `colorScheme` (`dark` / `light`) sets the page's preferred theme.*
 
 *(Install `ffmpeg` via `brew install ffmpeg` for automatic MP4 + palette-optimized GIF export; otherwise `.webm` is saved directly.)*

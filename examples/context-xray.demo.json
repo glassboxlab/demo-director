@@ -14,6 +14,6 @@
     { "action": "caption", "text": "3. Spot repeated reads & noisy logs with instant fix tips", "ms": 1400 },
     { "action": "click", "selector": "#exportBtn", "zoom": 1.25, "ms": 1100 },
     { "action": "resetZoom", "ms": 600 },
-    { "action": "caption", "text": "npx context-xray · 100% local · MIT License", "ms": 1500 }
+    { "action": "caption", "text": "npx @glassboxlab/context-xray · 100% local · MIT License", "ms": 1500 }
   ]
 }
