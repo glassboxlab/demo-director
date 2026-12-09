@@ -4,7 +4,7 @@
   "description": "Open-source Screen Studio for AI agents — record scripted browser demos with smooth cursor easing, auto-zoom, captions, and 1-command README GIF / 9:16 MP4 export.",
   "type": "module",
   "bin": {
-    "demo-director": "./bin/demo-director.mjs"
+    "demo-director": "bin/demo-director.mjs"
   },
   "files": [
     "bin/",
