@@ -1,6 +1,6 @@
 # Demo-Director
 
-**Open-source "Screen Studio" for AI agents — turn any web app into a smooth, auto-zoomed `README.gif` and `1080p MP4` (16:9 or 9:16) with one JSON script.**
+**Open-source "Screen Studio" for AI agents — turn any web app into a smooth, auto-zoomed `README.gif` and `720p MP4` (16:9 or 9:16) with one JSON script.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](LICENSE)
 [![Playwright Powered](https://img.shields.io/badge/engine-Playwright-2ead33.svg)](package.json)
