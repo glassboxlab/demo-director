@@ -1,0 +1,19 @@
+{
+  "name": "context-xray-demo",
+  "preset": "landscape",
+  "fps": 15,
+  "steps": [
+    { "action": "goto", "url": "http://127.0.0.1:4319", "delay": 900 },
+    { "action": "caption", "text": "1. One command reveals what ate your coding-agent context", "ms": 1400 },
+    { "action": "spotlight", "selector": "#kpiGrid", "ms": 1500 },
+    { "action": "clearSpotlight" },
+    { "action": "caption", "text": "2. Click any flamegraph block to inspect bloated MCP schemas or files", "ms": 900 },
+    { "action": "click", "selector": ".ev-block", "zoom": 1.32, "ms": 1300 },
+    { "action": "resetZoom", "ms": 600 },
+    { "action": "scroll", "y": 280, "ms": 900 },
+    { "action": "caption", "text": "3. Spot repeated reads & noisy logs with instant fix tips", "ms": 1400 },
+    { "action": "click", "selector": "#exportBtn", "zoom": 1.25, "ms": 1100 },
+    { "action": "resetZoom", "ms": 600 },
+    { "action": "caption", "text": "npx context-xray · 100% local · MIT License", "ms": 1500 }
+  ]
+}

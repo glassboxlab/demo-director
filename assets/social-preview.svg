@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d111d"/>
+      <stop offset="100%" stop-color="#1b1530"/>
+    </linearGradient>
+    <linearGradient id="accent2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#f472b6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bg2)"/>
+  <rect x="64" y="58" width="22" height="22" rx="6" fill="url(#accent2)"/>
+  <text x="100" y="77" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,Inter,sans-serif" font-size="22" font-weight="700">GLASSBOX LAB · OPEN SOURCE</text>
+  <text x="64" y="176" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,Inter,sans-serif" font-size="78" font-weight="800" letter-spacing="-2">demo-director</text>
+  <text x="64" y="238" fill="#cbd5e1" font-family="-apple-system,BlinkMacSystemFont,Inter,sans-serif" font-size="30" font-weight="500">Open-source Screen Studio for AI agents — auto-zoomed README GIF &amp; 9:16 MP4.</text>
+  <rect x="64" y="290" width="270" height="72" rx="14" fill="#161f31" stroke="#38bdf866" stroke-width="2"/>
+  <text x="90" y="335" fill="#38bdf8" font-family="Inter,sans-serif" font-size="23" font-weight="700">Smooth Cursor</text>
+  <rect x="356" y="290" width="250" height="72" rx="14" fill="#161f31" stroke="#a855f766" stroke-width="2"/>
+  <text x="382" y="335" fill="#c084fc" font-family="Inter,sans-serif" font-size="23" font-weight="700">Auto-Zoom</text>
+  <rect x="628" y="290" width="260" height="72" rx="14" fill="#161f31" stroke="#f472b666" stroke-width="2"/>
+  <text x="654" y="335" fill="#f472b6" font-family="Inter,sans-serif" font-size="23" font-weight="700">16:9 GIF + MP4</text>
+  <rect x="910" y="290" width="306" height="72" rx="14" fill="#161f31" stroke="#10b98166" stroke-width="2"/>
+  <text x="936" y="335" fill="#34d399" font-family="Inter,sans-serif" font-size="23" font-weight="700">9:16 Vertical Reels</text>
+  <rect x="64" y="408" width="1152" height="92" rx="16" fill="#0b0f17" stroke="#1f2a3d" stroke-width="2"/>
+  <text x="96" y="464" fill="#f8fafc" font-family="ui-monospace,Menlo,monospace" font-size="28" font-weight="700">$ npx demo-director record demo.json --preset landscape</text>
+  <text x="64" y="578" fill="#64748b" font-family="ui-monospace,Menlo,monospace" font-size="20">MIT License · Playwright + FFmpeg · Claude Code / Codex / Cursor SKILL.md included</text>
+</svg>

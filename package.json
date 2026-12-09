@@ -1,0 +1,31 @@
+{
+  "name": "demo-director",
+  "version": "0.1.0",
+  "description": "Open-source Screen Studio for AI agents — record scripted browser demos with smooth cursor easing, auto-zoom, captions, and 1-command README GIF / 9:16 MP4 export.",
+  "type": "module",
+  "bin": {
+    "demo-director": "./bin/demo-director.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.50.0"
+  },
+  "keywords": [
+    "playwright",
+    "demo",
+    "gif",
+    "screen-studio",
+    "readme",
+    "ai-agents",
+    "agent-skill",
+    "video",
+    "ffmpeg",
+    "developer-tools"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
