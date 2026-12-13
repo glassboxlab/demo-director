@@ -1,0 +1,23 @@
+{
+  "$schema": "../schema/demo-script.schema.json",
+  "name": "quickstart",
+  "preset": "landscape",
+  "colorScheme": "dark",
+  "steps": [
+    { "action": "goto", "url": "./quickstart/index.html", "delay": 600 },
+    { "action": "caption", "text": "Shipboard: everything your team is shipping, on one page", "ms": 1400 },
+    { "action": "spotlight", "selector": "#kpis", "ms": 1300 },
+    { "action": "clearSpotlight" },
+    { "action": "caption", "text": "Add a task without leaving the keyboard" },
+    { "action": "type", "selector": "#new-task", "text": "Record the launch demo", "zoom": true, "ms": 300 },
+    { "action": "press", "key": "Enter", "ms": 200 },
+    { "action": "waitFor", "text": "Record the launch demo" },
+    { "action": "resetZoom", "ms": 700 },
+    { "action": "caption", "text": "Tick it off when it ships" },
+    { "action": "click", "selector": "li[data-task='docs'] .check", "ms": 900 },
+    { "action": "caption", "text": "One click to deploy" },
+    { "action": "click", "selector": "#deploy", "zoom": 1.4, "ms": 1300 },
+    { "action": "resetZoom", "ms": 600 },
+    { "action": "caption", "text": "Recorded with demo-director from a 20-line JSON script", "ms": 1600 }
+  ]
+}

@@ -1,0 +1,852 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://unpkg.com/@glassboxlab/demo-director/schema/demo-script.schema.json",
+  "title": "demo-director script",
+  "description": "A scripted browser demo recorded by demo-director. Steps run in order; each holds for `ms` milliseconds afterwards.",
+  "type": "object",
+  "required": [
+    "steps"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "JSON Schema URL, for editor completion."
+    },
+    "name": {
+      "type": "string",
+      "description": "Base name of the output files (default: the script file name).",
+      "minLength": 1,
+      "pattern": "^[^/\\\\]+$"
+    },
+    "preset": {
+      "type": "string",
+      "description": "Frame size: `landscape` 1280x720, `vertical` 720x1280, `square` 960x960.",
+      "enum": [
+        "landscape",
+        "vertical",
+        "square"
+      ]
+    },
+    "width": {
+      "type": "integer",
+      "description": "Viewport width in CSS pixels; overrides the preset.",
+      "minimum": 200,
+      "maximum": 3840
+    },
+    "height": {
+      "type": "integer",
+      "description": "Viewport height in CSS pixels; overrides the preset.",
+      "minimum": 200,
+      "maximum": 3840
+    },
+    "fps": {
+      "type": "integer",
+      "description": "Maximum GIF frame rate (default 12). The MP4 is always 30 fps.",
+      "minimum": 1,
+      "maximum": 30
+    },
+    "gifMaxMB": {
+      "type": "number",
+      "description": "GIF size budget in MB (default 8). Width and frame rate step down until the GIF fits.",
+      "minimum": 0.5,
+      "maximum": 50
+    },
+    "colorScheme": {
+      "type": "string",
+      "description": "Preferred color scheme reported to the page.",
+      "enum": [
+        "light",
+        "dark"
+      ]
+    },
+    "studioFrame": {
+      "type": "boolean",
+      "description": "Draw the subtle studio border and vignette (default true)."
+    },
+    "cursor": {
+      "type": "boolean",
+      "description": "Draw the animated cursor (default true)."
+    },
+    "baseUrl": {
+      "type": "string",
+      "description": "Prefix for `goto` URLs that start with `/`. The CLI flag `--base-url` overrides it.",
+      "minLength": 1
+    },
+    "timeout": {
+      "type": "number",
+      "description": "Default time to wait for each selector, in milliseconds (default 10000).",
+      "minimum": 0,
+      "maximum": 600000
+    },
+    "outDir": {
+      "type": "string",
+      "description": "Output directory, relative to the working directory (default `./demo-output`). `--out` overrides it.",
+      "minLength": 1
+    },
+    "comment": {
+      "type": "string",
+      "description": "Free-form note; ignored."
+    },
+    "steps": {
+      "type": "array",
+      "description": "The steps, run in order.",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "action"
+        ],
+        "properties": {
+          "action": {
+            "enum": [
+              "goto",
+              "wait",
+              "waitFor",
+              "caption",
+              "move",
+              "hover",
+              "click",
+              "type",
+              "press",
+              "scroll",
+              "zoom",
+              "resetZoom",
+              "spotlight",
+              "clearSpotlight"
+            ],
+            "description": "What this step does."
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "action": {
+                  "const": "goto"
+                }
+              },
+              "required": [
+                "action"
+              ]
+            },
+            "then": {
+              "description": "Open a URL and wait for it to load. Holds 500 ms afterwards unless `ms` is set.",
+              "properties": {
+                "action": {
+                  "const": "goto"
+                },
+                "ms": {
+                  "$ref": "#/definitions/ms"
+                },
+                "timeout": {
+                  "$ref": "#/definitions/timeout"
+                },
+                "retries": {
+                  "$ref": "#/definitions/retries"
+                },
+                "optional": {
+                  "$ref": "#/definitions/optional"
+                },
+                "comment": {
+                  "$ref": "#/definitions/comment"
+                },
+                "url": {
+                  "$ref": "#/definitions/url"
+                },
+                "delay": {
+                  "$ref": "#/definitions/delay"
+                }
+              },
+              "required": [
+                "action",
+                "url"
+              ],
+              "additionalProperties": false
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "action": {
+                  "const": "wait"
+                }
+              },
+              "required": [
+                "action"
+              ]
+            },
+            "then": {
+              "description": "Pause for `ms` milliseconds (default 1000). Holds 1000 ms afterwards unless `ms` is set.",
+              "properties": {
+                "action": {
+                  "const": "wait"
+                },
+                "ms": {
+                  "$ref": "#/definitions/ms"
+                },
+                "timeout": {
+                  "$ref": "#/definitions/timeout"
+                },
+                "retries": {
+                  "$ref": "#/definitions/retries"
+                },
+                "optional": {
+                  "$ref": "#/definitions/optional"
+                },
+                "comment": {
+                  "$ref": "#/definitions/comment"
+                }
+              },
+              "required": [
+                "action"
+              ],
+              "additionalProperties": false
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "action": {
+                  "const": "waitFor"
+                }
+              },
+              "required": [
+                "action"
+              ]
+            },
+            "then": {
+              "description": "Wait until an element (`selector`) or some text (`text`) reaches `state`. Records nothing new. Holds 0 ms afterwards unless `ms` is set.",
+              "properties": {
+                "action": {
+                  "const": "waitFor"
+                },
+                "ms": {
+                  "$ref": "#/definitions/ms"
+                },
+                "timeout": {
+                  "$ref": "#/definitions/timeout"
+                },
+                "retries": {
+                  "$ref": "#/definitions/retries"
+                },
+                "optional": {
+                  "$ref": "#/definitions/optional"
+                },
+                "comment": {
+                  "$ref": "#/definitions/comment"
+                },
+                "selector": {
+                  "$ref": "#/definitions/selector"
+                },
+                "text": {
+                  "$ref": "#/definitions/text"
+                },
+                "state": {
+                  "$ref": "#/definitions/state"
+                }
+              },
+              "required": [
+                "action"
+              ],
+              "additionalProperties": false,
+              "anyOf": [
+                {
+                  "required": [
+                    "selector"
+                  ]
+                },
+                {
+                  "required": [
+                    "text"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "action": {
+                  "const": "caption"
+                }
+              },
+              "required": [
+                "action"
+              ]
+            },
+            "then": {
+              "description": "Show a caption at the bottom of the frame until the next caption; `\"\"` hides it. Holds 0 ms afterwards unless `ms` is set.",
+              "properties": {
+                "action": {
+                  "const": "caption"
+                },
+                "ms": {
+                  "$ref": "#/definitions/ms"
+                },
+                "timeout": {
+                  "$ref": "#/definitions/timeout"
+                },
+                "retries": {
+                  "$ref": "#/definitions/retries"
+                },
+                "optional": {
+                  "$ref": "#/definitions/optional"
+                },
+                "comment": {
+                  "$ref": "#/definitions/comment"
+                },
+                "text": {
+                  "$ref": "#/definitions/text"
+                }
+              },
+              "required": [
+                "action",
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "action": {
+                  "const": "move"
+                }
+              },
+              "required": [
+                "action"
+              ]
+            },
+            "then": {
+              "description": "Glide the cursor to an element and hover it. Holds 520 ms afterwards unless `ms` is set.",
+              "properties": {
+                "action": {
+                  "const": "move"
+                },
+                "ms": {
+                  "$ref": "#/definitions/ms"
+                },
+                "timeout": {
+                  "$ref": "#/definitions/timeout"
+                },
+                "retries": {
+                  "$ref": "#/definitions/retries"
+                },
+                "optional": {
+                  "$ref": "#/definitions/optional"
+                },
+                "comment": {
+                  "$ref": "#/definitions/comment"
+                },
+                "selector": {
+                  "$ref": "#/definitions/selector"
+                }
+              },
+              "required": [
+                "action",
+                "selector"
+              ],
+              "additionalProperties": false
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "action": {
+                  "const": "hover"
+                }
+              },
+              "required": [
+                "action"
+              ]
+            },
+            "then": {
+              "description": "Alias of `move`. Holds 520 ms afterwards unless `ms` is set.",
+              "properties": {
+                "action": {
+                  "const": "hover"
+                },
+                "ms": {
+                  "$ref": "#/definitions/ms"
+                },
+                "timeout": {
+                  "$ref": "#/definitions/timeout"
+                },
+                "retries": {
+                  "$ref": "#/definitions/retries"
+                },
+                "optional": {
+                  "$ref": "#/definitions/optional"
+                },
+                "comment": {
+                  "$ref": "#/definitions/comment"
+                },
+                "selector": {
+                  "$ref": "#/definitions/selector"
+                }
+              },
+              "required": [
+                "action",
+                "selector"
+              ],
+              "additionalProperties": false
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "action": {
+                  "const": "click"
+                }
+              },
+              "required": [
+                "action"
+              ]
+            },
+            "then": {
+              "description": "Glide the cursor to an element, optionally zoom in, and click it. Holds 700 ms afterwards unless `ms` is set.",
+              "properties": {
+                "action": {
+                  "const": "click"
+                },
+                "ms": {
+                  "$ref": "#/definitions/ms"
+                },
+                "timeout": {
+                  "$ref": "#/definitions/timeout"
+                },
+                "retries": {
+                  "$ref": "#/definitions/retries"
+                },
+                "optional": {
+                  "$ref": "#/definitions/optional"
+                },
+                "comment": {
+                  "$ref": "#/definitions/comment"
+                },
+                "selector": {
+                  "$ref": "#/definitions/selector"
+                },
+                "zoom": {
+                  "$ref": "#/definitions/zoom"
+                }
+              },
+              "required": [
+                "action",
+                "selector"
+              ],
+              "additionalProperties": false
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "action": {
+                  "const": "type"
+                }
+              },
+              "required": [
+                "action"
+              ]
+            },
+            "then": {
+              "description": "Click a field and type into it key by key. Holds 500 ms afterwards unless `ms` is set.",
+              "properties": {
+                "action": {
+                  "const": "type"
+                },
+                "ms": {
+                  "$ref": "#/definitions/ms"
+                },
+                "timeout": {
+                  "$ref": "#/definitions/timeout"
+                },
+                "retries": {
+                  "$ref": "#/definitions/retries"
+                },
+                "optional": {
+                  "$ref": "#/definitions/optional"
+                },
+                "comment": {
+                  "$ref": "#/definitions/comment"
+                },
+                "selector": {
+                  "$ref": "#/definitions/selector"
+                },
+                "text": {
+                  "$ref": "#/definitions/text"
+                },
+                "delay": {
+                  "$ref": "#/definitions/delay"
+                },
+                "zoom": {
+                  "$ref": "#/definitions/zoom"
+                },
+                "clear": {
+                  "$ref": "#/definitions/clear"
+                }
+              },
+              "required": [
+                "action",
+                "selector",
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "action": {
+                  "const": "press"
+                }
+              },
+              "required": [
+                "action"
+              ]
+            },
+            "then": {
+              "description": "Press a key or chord, optionally after focusing `selector`. Holds 400 ms afterwards unless `ms` is set.",
+              "properties": {
+                "action": {
+                  "const": "press"
+                },
+                "ms": {
+                  "$ref": "#/definitions/ms"
+                },
+                "timeout": {
+                  "$ref": "#/definitions/timeout"
+                },
+                "retries": {
+                  "$ref": "#/definitions/retries"
+                },
+                "optional": {
+                  "$ref": "#/definitions/optional"
+                },
+                "comment": {
+                  "$ref": "#/definitions/comment"
+                },
+                "key": {
+                  "$ref": "#/definitions/key"
+                },
+                "selector": {
+                  "$ref": "#/definitions/selector"
+                }
+              },
+              "required": [
+                "action",
+                "key"
+              ],
+              "additionalProperties": false
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "action": {
+                  "const": "scroll"
+                }
+              },
+              "required": [
+                "action"
+              ]
+            },
+            "then": {
+              "description": "Smooth-scroll the page by `y` pixels; with `selector`, scroll inside that element, or bring it into view when `y` is omitted. Holds 650 ms afterwards unless `ms` is set.",
+              "properties": {
+                "action": {
+                  "const": "scroll"
+                },
+                "ms": {
+                  "$ref": "#/definitions/ms"
+                },
+                "timeout": {
+                  "$ref": "#/definitions/timeout"
+                },
+                "retries": {
+                  "$ref": "#/definitions/retries"
+                },
+                "optional": {
+                  "$ref": "#/definitions/optional"
+                },
+                "comment": {
+                  "$ref": "#/definitions/comment"
+                },
+                "y": {
+                  "$ref": "#/definitions/y"
+                },
+                "selector": {
+                  "$ref": "#/definitions/selector"
+                }
+              },
+              "required": [
+                "action"
+              ],
+              "additionalProperties": false
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "action": {
+                  "const": "zoom"
+                }
+              },
+              "required": [
+                "action"
+              ]
+            },
+            "then": {
+              "description": "Zoom the camera toward an element. Holds 800 ms afterwards unless `ms` is set.",
+              "properties": {
+                "action": {
+                  "const": "zoom"
+                },
+                "ms": {
+                  "$ref": "#/definitions/ms"
+                },
+                "timeout": {
+                  "$ref": "#/definitions/timeout"
+                },
+                "retries": {
+                  "$ref": "#/definitions/retries"
+                },
+                "optional": {
+                  "$ref": "#/definitions/optional"
+                },
+                "comment": {
+                  "$ref": "#/definitions/comment"
+                },
+                "selector": {
+                  "$ref": "#/definitions/selector"
+                },
+                "scale": {
+                  "$ref": "#/definitions/scale"
+                }
+              },
+              "required": [
+                "action",
+                "selector"
+              ],
+              "additionalProperties": false
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "action": {
+                  "const": "resetZoom"
+                }
+              },
+              "required": [
+                "action"
+              ]
+            },
+            "then": {
+              "description": "Zoom back out to the full page. Holds 650 ms afterwards unless `ms` is set.",
+              "properties": {
+                "action": {
+                  "const": "resetZoom"
+                },
+                "ms": {
+                  "$ref": "#/definitions/ms"
+                },
+                "timeout": {
+                  "$ref": "#/definitions/timeout"
+                },
+                "retries": {
+                  "$ref": "#/definitions/retries"
+                },
+                "optional": {
+                  "$ref": "#/definitions/optional"
+                },
+                "comment": {
+                  "$ref": "#/definitions/comment"
+                }
+              },
+              "required": [
+                "action"
+              ],
+              "additionalProperties": false
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "action": {
+                  "const": "spotlight"
+                }
+              },
+              "required": [
+                "action"
+              ]
+            },
+            "then": {
+              "description": "Dim everything except one element. Holds 900 ms afterwards unless `ms` is set.",
+              "properties": {
+                "action": {
+                  "const": "spotlight"
+                },
+                "ms": {
+                  "$ref": "#/definitions/ms"
+                },
+                "timeout": {
+                  "$ref": "#/definitions/timeout"
+                },
+                "retries": {
+                  "$ref": "#/definitions/retries"
+                },
+                "optional": {
+                  "$ref": "#/definitions/optional"
+                },
+                "comment": {
+                  "$ref": "#/definitions/comment"
+                },
+                "selector": {
+                  "$ref": "#/definitions/selector"
+                }
+              },
+              "required": [
+                "action",
+                "selector"
+              ],
+              "additionalProperties": false
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "action": {
+                  "const": "clearSpotlight"
+                }
+              },
+              "required": [
+                "action"
+              ]
+            },
+            "then": {
+              "description": "Remove the spotlight. Holds 350 ms afterwards unless `ms` is set.",
+              "properties": {
+                "action": {
+                  "const": "clearSpotlight"
+                },
+                "ms": {
+                  "$ref": "#/definitions/ms"
+                },
+                "timeout": {
+                  "$ref": "#/definitions/timeout"
+                },
+                "retries": {
+                  "$ref": "#/definitions/retries"
+                },
+                "optional": {
+                  "$ref": "#/definitions/optional"
+                },
+                "comment": {
+                  "$ref": "#/definitions/comment"
+                }
+              },
+              "required": [
+                "action"
+              ],
+              "additionalProperties": false
+            }
+          }
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "selector": {
+      "type": "string",
+      "description": "Playwright selector of the target element (CSS, `text=Save`, `role=button[name=\"Save\"]`, ...). The first match is used.",
+      "minLength": 1
+    },
+    "url": {
+      "type": "string",
+      "description": "Page to open: an http(s)/file URL, a path relative to the script file (`./app/index.html`), or a `/path` joined to `baseUrl`.",
+      "minLength": 1
+    },
+    "text": {
+      "type": "string",
+      "description": "Caption text (empty string hides the caption), text to type, or text to wait for."
+    },
+    "key": {
+      "type": "string",
+      "description": "Key to press, e.g. `Enter`, `Escape`, `Meta+K`.",
+      "minLength": 1
+    },
+    "ms": {
+      "type": "number",
+      "description": "Hold time in milliseconds after the step, before the next one starts.",
+      "minimum": 0,
+      "maximum": 600000
+    },
+    "delay": {
+      "type": "number",
+      "description": "`goto`: hold time after the page loads (same as `ms`). `type`: milliseconds between keystrokes (default 45).",
+      "minimum": 0,
+      "maximum": 600000
+    },
+    "zoom": {
+      "description": "Zoom the camera toward the target before acting: `true` (1.32x) or a scale from 1 to 4.",
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 4
+        }
+      ]
+    },
+    "scale": {
+      "type": "number",
+      "description": "Zoom scale from 1 to 4 (default 1.35).",
+      "minimum": 1,
+      "maximum": 4
+    },
+    "y": {
+      "type": "number",
+      "description": "Pixels to scroll down (negative scrolls up). Default 320.",
+      "minimum": -100000,
+      "maximum": 100000
+    },
+    "clear": {
+      "type": "boolean",
+      "description": "Clear the field before typing."
+    },
+    "state": {
+      "type": "string",
+      "description": "State to wait for (default `visible`).",
+      "enum": [
+        "visible",
+        "hidden",
+        "attached",
+        "detached"
+      ]
+    },
+    "timeout": {
+      "type": "number",
+      "description": "How long to wait for the target, in milliseconds. Overrides the script-level `timeout`.",
+      "minimum": 0,
+      "maximum": 600000
+    },
+    "retries": {
+      "type": "integer",
+      "description": "Retry the whole step this many times if it fails (default 0).",
+      "minimum": 0,
+      "maximum": 5
+    },
+    "optional": {
+      "type": "boolean",
+      "description": "If the step still fails, log a warning and carry on instead of aborting."
+    },
+    "comment": {
+      "type": "string",
+      "description": "Free-form note; ignored by the recorder."
+    }
+  }
+}

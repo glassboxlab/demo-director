@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shipboard - sample app for demo-director</title>
+<style>
+  :root { color-scheme: dark; --bg: #0b1020; --panel: #121a2e; --line: #23304d; --text: #e7ecf6; --muted: #8b98b5; --accent: #38bdf8; --ok: #34d399; --warn: #fbbf24; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 18px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: var(--bg); color: var(--text); }
+  header { display: flex; align-items: center; gap: 12px; padding: 18px 32px; border-bottom: 1px solid var(--line); }
+  .logo { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, var(--accent), #818cf8); }
+  header h1 { font-size: 22px; margin: 0; }
+  header .spacer { flex: 1; }
+  .btn { border: 1px solid var(--line); background: var(--panel); color: var(--text); padding: 8px 14px; border-radius: 10px; font: inherit; cursor: pointer; }
+  .btn:hover { border-color: var(--accent); }
+  .btn.primary { background: var(--accent); color: #04111d; border-color: var(--accent); font-weight: 600; }
+  main { max-width: 1000px; margin: 0 auto; padding: 26px 32px 80px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+  .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .kpi .label { color: var(--muted); font-size: 15px; }
+  .kpi .value { font-size: 36px; font-weight: 700; margin-top: 4px; }
+  .kpi .value.ok { color: var(--ok); }
+  h2 { font-size: 19px; margin: 28px 0 12px; }
+  .composer { display: flex; gap: 10px; }
+  .composer input { flex: 1; background: var(--panel); border: 1px solid var(--line); color: var(--text); border-radius: 10px; padding: 10px 14px; font: inherit; }
+  .composer input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  ul { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 8px; }
+  li { display: flex; align-items: center; gap: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; transition: border-color 200ms, opacity 200ms; }
+  li:hover { border-color: #3b4b70; }
+  li .tag { font-size: 14px; padding: 2px 8px; border-radius: 999px; background: #1e293b; color: var(--muted); }
+  li.done { opacity: 0.55; }
+  li.done .title { text-decoration: line-through; }
+  li.new { animation: pop 380ms cubic-bezier(0.22, 1, 0.36, 1); border-color: var(--accent); }
+  @keyframes pop { from { transform: translateY(-8px); opacity: 0; } }
+  .check { width: 20px; height: 20px; border-radius: 6px; border: 2px solid var(--muted); background: none; cursor: pointer; padding: 0; }
+  li.done .check { background: var(--ok); border-color: var(--ok); }
+  .title { flex: 1; }
+  .log { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; color: var(--muted); }
+  .log p { margin: 0 0 8px; }
+  .toast { position: fixed; right: 24px; top: 76px; background: var(--ok); color: #03140d; font-weight: 600; padding: 10px 16px; border-radius: 10px; opacity: 0; transform: translateY(-6px); transition: all 250ms; }
+  .toast.show { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"></div>
+  <h1>Shipboard</h1>
+  <span class="spacer"></span>
+  <button class="btn" id="share">Share</button>
+  <button class="btn primary" id="deploy">Deploy</button>
+</header>
+<main>
+  <section class="kpis" id="kpis">
+    <div class="kpi"><div class="label">Open tasks</div><div class="value" id="open-count">3</div></div>
+    <div class="kpi"><div class="label">Shipped this week</div><div class="value ok" id="done-count">12</div></div>
+    <div class="kpi"><div class="label">Build</div><div class="value ok">passing</div></div>
+    <div class="kpi"><div class="label">Preview</div><div class="value">v0.4.2</div></div>
+  </section>
+
+  <h2>Tasks</h2>
+  <form class="composer" id="composer">
+    <input id="new-task" placeholder="Add a task and press Enter" autocomplete="off">
+    <button class="btn" type="submit">Add</button>
+  </form>
+  <ul id="tasks">
+    <li data-task="docs"><button class="check" aria-label="done"></button><span class="title">Write the getting-started guide</span><span class="tag">docs</span></li>
+    <li data-task="ci"><button class="check" aria-label="done"></button><span class="title">Cache dependencies in CI</span><span class="tag">infra</span></li>
+    <li data-task="ui"><button class="check" aria-label="done"></button><span class="title">Dark mode for the settings page</span><span class="tag">ui</span></li>
+  </ul>
+
+  <h2>Activity</h2>
+  <div class="log" id="activity">
+    <p>09:12 - Preview v0.4.2 deployed</p>
+    <p>08:47 - CI passed on main (2m 14s)</p>
+    <p>Yesterday - 4 tasks shipped</p>
+    <p>Yesterday - Release notes drafted</p>
+  </div>
+</main>
+<div class="toast" id="toast">Deployed to production</div>
+<script>
+  const list = document.getElementById('tasks');
+  const openCount = document.getElementById('open-count');
+  const doneCount = document.getElementById('done-count');
+  const count = () => {
+    openCount.textContent = list.querySelectorAll('li:not(.done)').length;
+  };
+  list.addEventListener('click', (e) => {
+    const check = e.target.closest('.check');
+    if (!check) return;
+    const li = check.closest('li');
+    li.classList.toggle('done');
+    doneCount.textContent = Number(doneCount.textContent) + (li.classList.contains('done') ? 1 : -1);
+    count();
+  });
+  document.getElementById('composer').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const input = document.getElementById('new-task');
+    const text = input.value.trim();
+    if (!text) return;
+    const li = document.createElement('li');
+    li.className = 'new';
+    li.dataset.task = 'new';
+    li.innerHTML = '<button class="check" aria-label="done"></button><span class="title"></span><span class="tag">new</span>';
+    li.querySelector('.title').textContent = text;
+    list.prepend(li);
+    input.value = '';
+    count();
+  });
+  document.getElementById('deploy').addEventListener('click', () => {
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2400);
+  });
+</script>
+</body>
+</html>
