@@ -1,6 +1,6 @@
 {
   "name": "@glassboxlab/demo-director",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Open-source Screen Studio for AI agents — record scripted browser demos with smooth cursor easing, auto-zoom, captions, and 1-command README GIF / 9:16 MP4 export.",
   "type": "module",
   "bin": {
